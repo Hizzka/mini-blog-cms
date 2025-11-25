@@ -1,0 +1,21 @@
+RewriteEngine On
+RewriteBase /mini_blog_cms/
+
+# Redirect to HTTPS (optional, uncomment in production)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Allow access to admin, assets, uploads directories
+RewriteRule ^(admin|assets|uploads)($|/) - [L]
+
+# Rewrite post URLs
+RewriteRule ^post/([a-z0-9-]+)$ post/index.php?slug=$1 [L,QSA]
+
+# Remove trailing slashes
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+# Serve index.php for the homepage
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^$ index.php [L]
